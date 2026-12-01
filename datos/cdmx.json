@@ -1,0 +1,187 @@
+{
+  "nombre": "CDMX mixta (red simulada)",
+  "vertices": [
+    {
+      "id": "BEL",
+      "nombre": "Palacio de Bellas Artes",
+      "latitud": 19.4352,
+      "longitud": -99.1412
+    },
+    {
+      "id": "HID",
+      "nombre": "Hidalgo",
+      "latitud": 19.4375,
+      "longitud": -99.147
+    },
+    {
+      "id": "ZOC",
+      "nombre": "Zócalo",
+      "latitud": 19.4326,
+      "longitud": -99.1332
+    },
+    {
+      "id": "REV",
+      "nombre": "Monumento a la Revolución",
+      "latitud": 19.4362,
+      "longitud": -99.1545
+    },
+    {
+      "id": "BAL",
+      "nombre": "Balderas",
+      "latitud": 19.4274,
+      "longitud": -99.1492
+    },
+    {
+      "id": "AIS",
+      "nombre": "Parada de prueba aislada",
+      "latitud": 19.444,
+      "longitud": -99.16
+    }
+  ],
+  "aristas": [
+    {
+      "id": "P01",
+      "origen": "BEL",
+      "destino": "HID",
+      "modo": "PIE",
+      "linea": null,
+      "distanciaKm": 0.9,
+      "tiempoBaseMin": 12,
+      "costo": 0,
+      "factorTrafico": 1,
+      "abierta": true
+    },
+    {
+      "id": "T01",
+      "origen": "BEL",
+      "destino": "HID",
+      "modo": "TRANSPORTE",
+      "linea": "Centro",
+      "distanciaKm": 1,
+      "tiempoBaseMin": 4,
+      "costo": 5,
+      "factorTrafico": 1,
+      "abierta": true
+    },
+    {
+      "id": "A01",
+      "origen": "BEL",
+      "destino": "HID",
+      "modo": "AUTOMOVIL",
+      "linea": null,
+      "distanciaKm": 1.1,
+      "tiempoBaseMin": 3,
+      "costo": 3,
+      "factorTrafico": 1.5,
+      "abierta": true
+    },
+    {
+      "id": "P02",
+      "origen": "HID",
+      "destino": "BEL",
+      "modo": "PIE",
+      "linea": null,
+      "distanciaKm": 0.9,
+      "tiempoBaseMin": 12,
+      "costo": 0,
+      "factorTrafico": 1,
+      "abierta": true
+    },
+    {
+      "id": "T02",
+      "origen": "HID",
+      "destino": "REV",
+      "modo": "TRANSPORTE",
+      "linea": "Centro",
+      "distanciaKm": 1,
+      "tiempoBaseMin": 5,
+      "costo": 5,
+      "factorTrafico": 1,
+      "abierta": true
+    },
+    {
+      "id": "T03",
+      "origen": "ZOC",
+      "destino": "BEL",
+      "modo": "TRANSPORTE",
+      "linea": "Centro",
+      "distanciaKm": 1.2,
+      "tiempoBaseMin": 5,
+      "costo": 5,
+      "factorTrafico": 1,
+      "abierta": true
+    },
+    {
+      "id": "P03",
+      "origen": "ZOC",
+      "destino": "BEL",
+      "modo": "PIE",
+      "linea": null,
+      "distanciaKm": 1.1,
+      "tiempoBaseMin": 15,
+      "costo": 0,
+      "factorTrafico": 1,
+      "abierta": true
+    },
+    {
+      "id": "A02",
+      "origen": "ZOC",
+      "destino": "HID",
+      "modo": "AUTOMOVIL",
+      "linea": null,
+      "distanciaKm": 1.9,
+      "tiempoBaseMin": 6,
+      "costo": 6,
+      "factorTrafico": 1.2,
+      "abierta": true
+    },
+    {
+      "id": "T04",
+      "origen": "HID",
+      "destino": "BAL",
+      "modo": "TRANSPORTE",
+      "linea": "Alameda",
+      "distanciaKm": 1.4,
+      "tiempoBaseMin": 7,
+      "costo": 5,
+      "factorTrafico": 1,
+      "abierta": true
+    },
+    {
+      "id": "T05",
+      "origen": "BEL",
+      "destino": "BAL",
+      "modo": "TRANSPORTE",
+      "linea": "Alameda",
+      "distanciaKm": 1.5,
+      "tiempoBaseMin": 7.5,
+      "costo": 5,
+      "factorTrafico": 1,
+      "abierta": true
+    },
+    {
+      "id": "P04",
+      "origen": "BAL",
+      "destino": "REV",
+      "modo": "PIE",
+      "linea": null,
+      "distanciaKm": 1.5,
+      "tiempoBaseMin": 20,
+      "costo": 0,
+      "factorTrafico": 1,
+      "abierta": true
+    },
+    {
+      "id": "A03",
+      "origen": "REV",
+      "destino": "HID",
+      "modo": "AUTOMOVIL",
+      "linea": null,
+      "distanciaKm": 1.15,
+      "tiempoBaseMin": 4,
+      "costo": 3,
+      "factorTrafico": 1,
+      "abierta": false
+    }
+  ]
+}

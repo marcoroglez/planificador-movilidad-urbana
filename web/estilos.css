@@ -1,0 +1,140 @@
+@font-face{font-family:"DM Sans";src:url("/fuente.woff2") format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light;--fondo:#f4f5ee;--papel:#fffefa;--tinta:#17362f;--texto:#26433a;--gris:#53675d;--borde:#d4dcd2;--verde:#006d59;--menta:#dceee5;--coral:#ca5139;--radio:14px;font:16px/1.45 "DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled,select:disabled{cursor:default;opacity:.56}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #b76a1c;outline-offset:2px}
+[hidden],.simbolos{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.icono{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.barra{background:#153b34;color:#fffefa}
+.barra-interior{max-width:1460px;margin:auto;padding:0 clamp(18px,4.5vw,72px);min-height:68px;display:flex;align-items:center;gap:clamp(18px,4vw,70px)}
+.marca{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:750;letter-spacing:-.6px;white-space:nowrap}
+.marca-icono{color:#143e32;background:#bde595;width:34px;height:34px;display:grid;place-items:center;border-radius:9px}
+.marca-icono svg{width:26px}
+nav{display:flex;align-items:center;gap:6px;align-self:stretch}
+.nav-item{position:relative;align-self:stretch;background:transparent;border:0;color:#ccdad0;display:flex;align-items:center;gap:7px;padding:0 14px;font-size:14px;font-weight:600}
+.nav-item:hover{color:white}
+.nav-item[aria-pressed=true]{color:#fff}
+.nav-item[aria-pressed=true]::after{content:"";position:absolute;bottom:0;left:10px;right:10px;height:3px;background:#b6e79d}
+.local{margin-left:auto;font-size:13px;color:#d5e0d8;display:flex;align-items:center;gap:8px}
+.local i{width:7px;height:7px;background:#b8e89c;border-radius:50%}
+main{max-width:1460px;margin:auto;padding:30px clamp(18px,4.5vw,72px) 46px}
+.cabecera{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 23px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.2vw,46px);line-height:1.12;letter-spacing:-.055em;font-weight:680}
+h2{font-size:20px;line-height:1.2;letter-spacing:-.04em;font-weight:700}
+h3{font-size:16px;line-height:1.25;font-weight:680;letter-spacing:-.025em}
+.ubicacion-red{display:flex;gap:7px;align-items:center;color:var(--gris);font-size:13px;font-weight:550}
+.ubicacion-red .icono{color:var(--verde);width:15px;height:15px}
+.cuadricula{display:grid;grid-template-columns:minmax(245px,0.88fr) minmax(0,2fr);gap:18px;align-items:stretch}
+.panel{border:1px solid var(--borde);background:var(--papel);border-radius:var(--radio);min-width:0}
+.controles{padding:23px;display:flex;flex-direction:column}
+.encabezado-panel,.encabezado-grafo,.cab-resultado{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tenue,.meta,.nota{color:var(--gris)}
+.meta,.nota{font-size:13px}.nota{line-height:1.6}
+form{display:flex;flex:1;flex-direction:column;gap:15px;margin-top:21px}
+.campo,.perfiles legend{display:block;font-weight:650;font-size:13px}
+.campo select{display:block;margin-top:5px;width:100%}
+select{appearance:none;background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='m2 3 5 5 5-5' fill='none' stroke='%2355685b' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;padding:9px 32px 9px 11px;border:1px solid #cbd5ca;border-radius:7px;font-size:14px;font-weight:500;min-height:40px;text-overflow:ellipsis}
+.estaciones{position:relative;display:grid;gap:12px}
+.estaciones .campo{padding-left:20px}
+.estaciones .campo::before{content:"";position:absolute;left:0;margin-top:4px;width:9px;height:9px;border-radius:50%;border:2px solid var(--verde);background:var(--papel)}
+.estaciones .destino::before{border-color:var(--coral);border-radius:2px;transform:rotate(45deg)}
+.estaciones:has(.destino:not([hidden]))::before{content:"";height:calc(50% + 1px);border-left:1px dashed #91a59a;position:absolute;left:6px;top:13px}
+.intercambiar{position:absolute;right:4px;top:calc(50% - 1px);z-index:1;width:23px;height:23px;display:grid;place-content:center;background:var(--papel);border:1px solid var(--borde);border-radius:50%}
+.intercambiar .icono{width:13px;height:13px}
+#opciones-ruta{display:grid;gap:12px;border-top:1px solid var(--borde);padding-top:13px}
+.perfiles{padding:0;margin:0;border:none}
+.perfiles legend{padding:0;margin:0 0 6px}
+.segmentos{display:flex;gap:3px;background:#edf1e9;border:1px solid #dde4d9;padding:3px;border-radius:8px}
+.segmentos label{position:relative;flex:1;cursor:pointer}
+.segmentos input{position:absolute;width:1px;height:1px;opacity:0}
+.segmentos span{border-radius:5px;display:flex;align-items:center;justify-content:center;gap:5px;min-height:33px;color:#496055;font-weight:600;font-size:13px}
+.segmentos input:checked+span{background:var(--menta);color:#075844;box-shadow:inset 0 0 0 1px #a6cabc}
+.segmentos input:focus-visible+span{outline:2px solid #b76a1c}
+.segmentos .icono{width:16px;height:16px}
+.principal{background:var(--verde);color:white;border:0;min-height:43px;border-radius:7px;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:auto;font-weight:650;font-size:15px}
+.principal:hover{background:#005645}
+.panel-grafo{overflow:hidden;display:flex;flex-direction:column}
+.encabezado-grafo{padding:20px 24px 17px;border-bottom:1px solid var(--borde)}
+.encabezado-grafo .meta{margin-top:4px}
+.buscador{position:relative;width:min(205px,47%);display:flex;align-items:center}
+.buscador>.icono{position:absolute;left:10px;width:15px;height:15px;color:var(--gris)}
+#buscar{border:1px solid var(--borde);background:#fffefa;border-radius:7px;padding:8px 7px 8px 32px;width:100%;font-size:13px}
+#coincidencias,.ficha{border:1px solid var(--borde);border-radius:8px;background:var(--papel);box-shadow:0 6px 20px #16372f1c;font-size:13px}
+#coincidencias{position:absolute;top:calc(100% + 5px);right:0;z-index:5;min-width:min(260px,75vw);max-height:245px;overflow:auto;padding:5px}
+#coincidencias button{display:block;background:transparent;border:0;text-align:left;width:100%;padding:8px;border-radius:4px}
+#coincidencias button:hover{background:var(--menta)}
+#coincidencias p{padding:7px}
+.lienzo{position:relative;flex:1;isolation:isolate;min-height:335px;background-color:#f4f6ed;background-image:radial-gradient(#b9c9b8 .85px,transparent .85px);background-size:15px 15px}
+#grafo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;border:1px solid #c6d1c3;border-radius:6px;background:#fffefa;overflow:hidden}
+.zoom button{width:32px;height:31px;display:grid;place-content:center;border:0;border-right:1px solid var(--borde);background:transparent;font-size:19px}
+.zoom button:last-child{border:0}.zoom .icono{width:14px;height:14px}
+.ficha{position:absolute;bottom:12px;left:12px;padding:9px 12px;max-width:min(75%,320px);z-index:2}
+.ficha strong{display:block;margin-bottom:5px}
+.ficha button,.lista-puntos button,.selector-alg button{color:var(--verde);font-size:12px;font-weight:650;border:1px solid #c7dacf;background:var(--papel);border-radius:4px;padding:4px 7px;margin:2px 4px 2px 0}
+.ficha button:hover,.lista-puntos button:hover{background:var(--menta)}
+.leyenda{display:flex;flex-wrap:wrap;align-items:center;gap:9px 20px;padding:13px 22px;border-top:1px solid var(--borde);font-size:12px;font-weight:550;color:#455c50}
+.leyenda span{display:inline-flex;align-items:center;gap:7px}
+.muestra{display:inline-block;position:relative;width:20px;height:0;border-top:2px solid #899b8d}
+.muestra.ruta{border-color:var(--verde);border-top-width:3px}
+.muestra.sentido::after,.muestra.ruta::after{content:"";position:absolute;right:0;top:-4px;border:3px solid transparent;border-left:5px solid #899b8d}
+.muestra.ruta::after{border-left-color:var(--verde)}
+.muestra.cierre{border-top-style:dashed}
+.muestra.punto{width:9px;height:9px;border:2px solid #526d5c;border-radius:50%;background:var(--papel)}
+#estado:not(:empty){margin-top:13px;font-size:14px;color:var(--gris)}
+#estado.error{color:#93381e}
+.detalles{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+.resultado{padding:21px 24px}
+.resultado .meta{margin-top:4px}
+.metricas{display:flex;flex-wrap:wrap;gap:12px 25px;margin:16px 0;border-bottom:1px solid var(--borde);padding-bottom:14px}
+.metrica{display:flex;flex-direction:column;color:var(--gris);font-size:12px}
+.metrica strong{font-size:23px;font-weight:700;line-height:1.12;letter-spacing:-.045em;color:var(--tinta)}
+.tramos{padding:0;margin:12px 0 0;list-style:none;display:grid;gap:9px}
+.tramos li{display:flex;gap:11px;align-items:flex-start;font-size:14px}
+.codigo-tramo{border-radius:4px;background:var(--menta);color:#155b4a;padding:3px 7px;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tramos small{display:block;color:var(--gris);font-size:13px}
+.tabla{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;margin-top:17px}
+.tabla td,.tabla th{padding:9px 3px;text-align:right;border-bottom:1px solid var(--borde)}
+.tabla :is(td,th):first-child{text-align:left;font-weight:680}
+.tabla thead th{color:var(--gris);font-size:11px;font-weight:600}
+.comparacion-estado{margin-top:11px;font-size:13px;color:#245f4c}
+.selector-alg{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:10px;font-size:12px}
+.selector-alg button[aria-pressed=true]{background:var(--menta);border-color:#7aa88e}
+.lista-puntos{display:flex;flex-wrap:wrap;gap:3px;margin-top:12px;padding:0;list-style:none}
+.resultado .nota{margin-top:11px}
+.simulacion{margin-bottom:18px;overflow:hidden}
+.linea-trafico{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:13px 20px;background:#eef3e9}
+.info-trafico{display:grid;gap:2px}
+.info-trafico h2{font-size:17px}
+#paso-trafico,.pie-editor,.accion-tramo span{color:var(--gris);font-size:12px}
+.modo-trafico{background:#f8f8ee;border:1px solid #c9d2bc;color:#53613d;border-radius:15px;padding:3px 10px;font-size:12px;font-weight:650}
+.modo-trafico.en-marcha{background:var(--menta);color:#115d45;border-color:#8cbfa6}
+.acciones-trafico{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.simulacion button,.opciones-itinerario button{background:var(--papel);border:1px solid #becdbf;border-radius:6px;color:var(--tinta);font-size:13px;font-weight:600;padding:8px 11px}
+.simulacion button:hover,.opciones-itinerario button:hover{background:var(--menta)}
+#automatico-trafico[aria-pressed=true],#editar-tramos[aria-expanded=true]{background:var(--menta);border-color:#81b39b;color:#085b44}
+#editor-tramos{padding:16px 20px;border-top:1px solid var(--borde)}
+.campos-tramo{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px 18px}
+.campos-tramo>.campo{flex:1 1 240px;min-width:0}
+.accion-tramo{display:grid;gap:5px}
+#ajustar-minutos{margin:0;display:flex;flex:0 1 auto;flex-direction:row;align-items:flex-end;gap:8px}
+#minutos-tramo{display:block;width:115px;min-height:40px;margin-top:5px;background:var(--papel);border:1px solid var(--borde);border-radius:6px;padding:6px 10px;font-size:14px}
+.pie-editor{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap}
+.pie-editor button{font-size:12px;border:0;text-decoration:underline;background:transparent}
+#aviso-trafico:not(:empty){padding:8px 20px;color:#883e25;font-size:13px}
+.opciones-itinerario{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px;border-top:1px solid var(--borde);padding-top:12px}
+.opciones-itinerario h3{width:100%;font-size:13px}
+.opciones-itinerario button{display:grid;gap:2px;text-align:left;padding:6px 9px}
+.opciones-itinerario button span{font-weight:400;color:var(--gris);font-size:12px}
+.opciones-itinerario button[aria-pressed=true]{background:var(--menta);border-color:#82ac97;color:#0f5843}
+@media(max-width:720px){.linea-trafico{padding:12px 14px}.acciones-trafico{width:100%;margin:0}.acciones-trafico button{padding:7px 8px;font-size:12px}#editor-tramos{padding:12px}.campos-tramo>.campo{flex-basis:100%}.simulacion{margin-bottom:12px}}
+@media(min-width:1450px){.lienzo{min-height:400px}}
+@media(max-width:970px){.cuadricula{grid-template-columns:minmax(245px,.8fr) minmax(0,1.3fr)}.controles,.resultado{padding:18px}.encabezado-grafo{padding:16px}.leyenda{padding:12px;gap:8px 13px}.barra-interior{gap:18px}main{padding-top:22px}}
+@media(max-width:720px){.barra-interior{min-height:58px;flex-wrap:wrap;gap:0 12px;padding-top:10px}.marca{font-size:17px}.marca-icono{height:28px;width:28px}.local{font-size:12px}nav{order:3;width:100%;min-height:40px;margin-top:5px}.nav-item{padding:0 13px}main{padding:21px 14px 32px}.cabecera{gap:7px;margin-bottom:15px}.cabecera h1{width:100%}.cuadricula,.detalles{grid-template-columns:minmax(0,1fr);gap:12px}.controles{padding:16px}form{margin-top:14px;gap:12px}.estaciones{grid-template-columns:1fr 1fr;gap:18px}.estaciones .campo{padding-left:0}.estaciones .campo::before,.estaciones:has(.destino:not([hidden]))::before{display:none}.intercambiar{top:0;left:calc(50% - 12px)}#opciones-ruta{grid-template-columns:1fr 1fr;gap:10px}.perfiles{grid-column:1/-1}.lienzo{min-height:325px}.encabezado-grafo{padding:14px}.leyenda{font-size:11px}.detalles{margin-top:12px}.tabla{font-size:12px}}
+@media(max-width:380px){.local{display:none}.encabezado-grafo{align-items:flex-start}.encabezado-grafo h2{font-size:18px}.ficha{max-width:64%}}
+@media(max-width:720px){.estaciones{gap:28px}.intercambiar{top:33px}.metricas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}

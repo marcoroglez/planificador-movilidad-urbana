@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123a35">
+  <title>Planificador de rutas · Movilidad urbana</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/estilos.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-ruta" viewBox="0 0 24 24"><circle cx="5" cy="17" r="2"/><circle cx="19" cy="7" r="2"/><path d="M7 17h6a3 3 0 0 0 0-6H9a2 2 0 0 1 0-4h8"/></symbol>
+    <symbol id="i-red" viewBox="0 0 24 24"><path d="m6 7 6 10 6-10M6 7h12"/><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="16" rx="3"/><path d="M5 11h14M8 7h8M7 19v2m10-2v2M8 15h1m6 0h1"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.6"/><path d="m9 21 3-7 2 2 2 5m-9-9 3-4 3-1 2 5 4 2m-6-6-2 6"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><path d="m4 11 2-5h12l2 5M3 12l1-1h16l1 1v6H3zM5 18v2m14-2v2M6 14.5h2m8 0h2"/></symbol>
+    <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-cambiar" viewBox="0 0 24 24"><path d="M8 19V5m-4 4 4-4 4 4m4-4v14m-4-4 4 4 4-4"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-foco" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-lugar" viewBox="0 0 24 24"><path d="M19 10c0 6-7 11-7 11S5 16 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M3 7h8m4 0h6M3 17h3m5 0h10"/><circle cx="13" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></symbol>
+  </svg>
+  <header class="barra">
+    <div class="barra-interior">
+      <div class="marca"><span class="marca-icono" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M4 22h5l8-14h8m-5-4 5 4-5 4M4 10h4l4 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Movilidad urbana</div>
+      <nav aria-label="Vistas del planificador">
+        <button class="nav-item" id="nav-rutas" aria-pressed="true"><svg class="icono"><use href="#i-ruta"/></svg>Planificador</button>
+        <button class="nav-item" id="nav-red" aria-pressed="false"><svg class="icono"><use href="#i-red"/></svg>Conectividad</button>
+      </nav>
+      <span class="local"><i></i>Servidor local</span>
+    </div>
+  </header>
+  <main>
+    <div class="cabecera"><h1 id="titulo">Planificador de rutas</h1><span class="ubicacion-red"><svg class="icono"><use href="#i-lugar"/></svg><span id="nombre-red">Cargando red…</span></span></div>
+    <section id="simulacion" class="panel simulacion" aria-labelledby="titulo-trafico" hidden>
+      <div class="linea-trafico">
+        <div class="info-trafico"><h2 id="titulo-trafico">Tráfico simulado</h2><span id="paso-trafico"></span></div>
+        <span id="modo-trafico" class="modo-trafico">En pausa</span>
+        <div class="acciones-trafico">
+          <button type="button" id="avanzar-trafico">Avanzar un paso</button>
+          <button type="button" id="automatico-trafico" aria-pressed="false">Iniciar automático</button>
+          <button type="button" id="editar-tramos" aria-controls="editor-tramos" aria-expanded="false">Editar tramos</button>
+        </div>
+      </div>
+      <div id="editor-tramos" hidden>
+        <div class="campos-tramo">
+          <label class="campo">Conexión dirigida<select id="tramo-editar"></select></label>
+          <div class="accion-tramo"><span id="estado-tramo"></span><button type="button" id="abrir-cerrar">Cerrar tramo</button></div>
+          <form id="ajustar-minutos">
+            <label class="campo">Tiempo actual (min)<input type="number" id="minutos-tramo" min="0" step="any" required></label>
+            <button type="submit" id="aplicar-minutos">Aplicar minutos</button>
+          </form>
+        </div>
+        <div class="pie-editor"><p>Los cambios se comparten entre las pestañas de esta red. El archivo original se conserva.</p>
+          <button type="button" id="reiniciar-trafico">Restablecer simulación</button></div>
+      </div>
+      <p id="aviso-trafico" role="status" aria-live="polite"></p>
+    </section>
+    <div class="cuadricula">
+      <section class="panel controles" aria-labelledby="titulo-consulta">
+        <div class="encabezado-panel"><h2 id="titulo-consulta">Configurar viaje</h2><svg class="icono tenue"><use href="#i-ajustes"/></svg></div>
+        <form id="consulta">
+          <div class="estaciones">
+            <label class="campo origen">Origen<select id="origen" required></select></label>
+            <button type="button" id="intercambiar" class="intercambiar" title="Intercambiar origen y destino" aria-label="Intercambiar origen y destino"><svg class="icono"><use href="#i-cambiar"/></svg></button>
+            <label class="campo destino" id="campo-destino">Destino<select id="destino" required></select></label>
+          </div>
+          <div id="opciones-ruta">
+            <fieldset class="perfiles"><legend>Cómo viajas</legend>
+              <div class="segmentos">
+                <label><input type="radio" name="perfil" value="PUBLICO" checked><span><svg class="icono"><use href="#i-bus"/></svg>Público</span></label>
+                <label><input type="radio" name="perfil" value="PIE"><span><svg class="icono"><use href="#i-pie"/></svg>A pie</span></label>
+                <label><input type="radio" name="perfil" value="AUTOMOVIL"><span><svg class="icono"><use href="#i-auto"/></svg>Auto</span></label>
+              </div>
+            </fieldset>
+            <label class="campo">Priorizar<select id="criterio"><option value="DISTANCIA">Menor distancia</option><option value="TIEMPO">Menor tiempo</option><option value="TRANSBORDOS">Menos transbordos</option></select></label>
+            <label class="campo">Algoritmo<select id="algoritmo"><option value="COMPARAR">Comparar Dijkstra y A*</option><option value="DIJKSTRA">Dijkstra</option><option value="ASTAR">A*</option></select></label>
+          </div>
+          <p id="ayuda-conectividad" class="nota" hidden>Consulta el orden de visita desde el origen y qué puntos quedan fuera al seguir las flechas abiertas.</p>
+          <button class="principal" id="calcular" type="submit"><span>Calcular ruta</span><svg class="icono"><use href="#i-flecha"/></svg></button>
+        </form>
+      </section>
+      <section class="panel panel-grafo" aria-labelledby="titulo-grafo">
+        <div class="encabezado-grafo"><div><h2 id="titulo-grafo">Grafo de la red</h2><p class="meta" id="conteos"></p></div>
+          <div class="buscador"><label for="buscar" class="sr">Buscar ubicación por ID o nombre</label><svg class="icono"><use href="#i-buscar"/></svg><input type="search" id="buscar" placeholder="Buscar ubicación" autocomplete="off"><div id="coincidencias" hidden></div></div>
+        </div>
+        <div class="lienzo">
+          <svg id="grafo" aria-label="Grafo dirigido de la red"></svg>
+          <div class="zoom" aria-label="Escala del grafo">
+            <button type="button" id="acercar" title="Acercar" aria-label="Acercar">+</button><button type="button" id="alejar" title="Alejar" aria-label="Alejar">−</button><button type="button" id="centrar" title="Restablecer vista" aria-label="Restablecer vista"><svg class="icono"><use href="#i-foco"/></svg></button>
+          </div>
+          <div id="ficha" class="ficha" hidden></div>
+        </div>
+        <div class="leyenda" aria-label="Leyenda del grafo"><span><i class="muestra ruta"></i>Ruta mostrada</span><span><i class="muestra sentido"></i>Sentido</span><span><i class="muestra cierre"></i>Cerrada</span><span><i class="muestra punto"></i>Ubicación</span></div>
+      </section>
+    </div>
+    <p id="estado" role="status" aria-live="polite"></p>
+    <div class="detalles" id="detalles"></div>
+  </main>
+</body>
+</html>

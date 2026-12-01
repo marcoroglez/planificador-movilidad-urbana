@@ -1,0 +1,31 @@
+{
+  "nombre": "Paseo del lago (red simulada)",
+  "vertices": [
+    {
+      "id": "SUR",
+      "nombre": "Entrada sur",
+      "latitud": 19.418,
+      "longitud": -99.183
+    },
+    {
+      "id": "NOR",
+      "nombre": "Mirador norte",
+      "latitud": 19.421,
+      "longitud": -99.182
+    }
+  ],
+  "aristas": [
+    {
+      "id": "P100",
+      "origen": "SUR",
+      "destino": "NOR",
+      "modo": "PIE",
+      "linea": null,
+      "distanciaKm": 0.45,
+      "tiempoBaseMin": 6,
+      "costo": 0,
+      "factorTrafico": 1,
+      "abierta": true
+    }
+  ]
+}

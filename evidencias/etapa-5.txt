@@ -1,0 +1,175 @@
+Etapa 5. Tráfico, cierres y alternativas | Windows PowerShell
+PS> .\ejecutar.cmd -Pruebas
+
+OK  CDMX carga los 6 puntos y las 12 conexiones del archivo
+OK  el mismo cargador admite otra red sin mezclar sus datos
+OK  SUR tiene camino directo a NOR y NOR carece de salida de regreso
+OK  BEL a HID conserva tres conexiones independientes, una por modo
+OK  los grados de BEL cuentan por separado los tramos paralelos
+OK  una parada sin conexiones se conserva al cargar el archivo
+OK  el tráfico multiplica los minutos del automóvil y conserva los kilómetros
+OK  cada transporte conserva su línea; caminata y automóvil carecen de línea
+OK  una conexión cerrada sigue formando parte de la estructura del grafo
+OK  se rechazan identificadores de vértice duplicados
+OK  se rechazan identificadores de conexión duplicados
+OK  se rechaza un tramo cuyo destino B no existe
+OK  se rechaza una distancia negativa
+OK  se rechaza una distancia escrita como texto
+OK  se rechaza un tramo sin el campo costo
+OK  se rechaza tráfico vehicular en una caminata
+OK  un servicio de transporte debe tener línea
+OK  se rechaza un modo fuera de los tres acordados
+OK  se identifica un documento JSON truncado
+Total de comprobaciones aprobadas: 19
+OK  buscar por parte del nombre admite mayúsculas y acentos omitidos
+OK  un nombre ausente produce una lista vacía
+OK  BFS desde Bellas Artes visita a Hidalgo y Balderas antes de Revolución
+OK  DFS profundiza por Hidalgo hasta Revolución antes de visitar Balderas
+OK  desde Bellas Artes son inalcanzables Zócalo y la parada aislada
+OK  la parada aislada es la única sin entradas ni salidas abiertas
+OK  al cambiar el origen a Zócalo solo queda fuera la parada aislada
+OK  la salida cerrada de Revolución impide avanzar desde ahí
+OK  un recorrido desde un punto aislado incluye su origen
+OK  se rechaza consulta nula
+OK  se rechaza consulta formada por espacios
+OK  se rechaza origen desconocido en BFS
+OK  se rechaza origen desconocido en DFS
+OK  se rechaza origen desconocido al consultar accesibilidad
+OK  SUR alcanza todos los destinos de la red mínima
+OK  NOR tiene entrada, pero desde NOR es imposible regresar a SUR
+OK  ambos extremos de un tramo abierto cuentan como conectados
+OK  la unión de ID y nombres conserva el orden y evita coincidencias duplicadas
+OK  buscar por ID exacto admite minúsculas y espacios exteriores
+OK  un fragmento que solo coincide con parte de un ID queda fuera
+OK  DFS sigue la salida de Lago a Muelle antes de explorar Cima
+OK  un punto unido únicamente por un tramo cerrado queda aislado
+OK  un lazo abierto cuenta como conexión y se visita una sola vez
+OK  DFS también finaliza al encontrar el lazo
+Total de comprobaciones de la etapa 2: 24
+OK  DIJKSTRA transporte con caminata minimiza kilómetros
+OK  DIJKSTRA transporte con caminata minimiza minutos
+OK  DIJKSTRA automóvil usa los minutos con tráfico
+OK  DIJKSTRA a pie excluye vehículos
+OK  DIJKSTRA respeta el cierre A03
+OK  DIJKSTRA una parada aislada llega a sí misma
+OK  DIJKSTRA rechaza un origen inexistente
+OK  DIJKSTRA rechaza un destino inexistente
+OK  DIJKSTRA DISTANCIA encuentra el atajo lejano de peso tres
+OK  DIJKSTRA TIEMPO encuentra el atajo lejano de peso tres
+OK  DIJKSTRA agota la cola y descarta las propuestas obsoletas sin reexpandir
+OK  DIJKSTRA admite peso cero entre puntos distintos
+OK  ASTAR transporte con caminata minimiza kilómetros
+OK  ASTAR transporte con caminata minimiza minutos
+OK  ASTAR automóvil usa los minutos con tráfico
+OK  ASTAR a pie excluye vehículos
+OK  ASTAR respeta el cierre A03
+OK  ASTAR una parada aislada llega a sí misma
+OK  ASTAR rechaza un origen inexistente
+OK  ASTAR rechaza un destino inexistente
+OK  ASTAR DISTANCIA encuentra el atajo lejano de peso tres
+OK  ASTAR TIEMPO encuentra el atajo lejano de peso tres
+OK  ASTAR agota la cola y descarta las propuestas obsoletas sin reexpandir
+OK  ASTAR admite peso cero entre puntos distintos
+OK  PIE DISTANCIA coincide en los 36 pares y ambas rutas respetan sus tramos
+OK  PIE TIEMPO coincide en los 36 pares y ambas rutas respetan sus tramos
+OK  PUBLICO DISTANCIA coincide en los 36 pares y ambas rutas respetan sus tramos
+OK  PUBLICO TIEMPO coincide en los 36 pares y ambas rutas respetan sus tramos
+OK  AUTOMOVIL DISTANCIA coincide en los 36 pares y ambas rutas respetan sus tramos
+OK  AUTOMOVIL TIEMPO coincide en los 36 pares y ambas rutas respetan sus tramos
+Viajes contrastados en CDMX: 216 (432 ejecuciones individuales)
+OK  Zócalo a Balderas tarda 12.5 minutos cambiando de Centro a Alameda
+OK  la caminata antes de la primera subida permite cero cambios
+OK  Zócalo a Balderas minimiza cambios y desempata por los minutos reales
+OK  minimizar transbordos también puede devolver destino inalcanzable
+OK  caminar y retomar la misma línea conserva cero cambios
+OK  conservar la llegada por Azul a M evita un cambio posterior
+OK  caminar entre dos líneas distintas cuenta un cambio
+OK  un viaje a pie llega a su destino sin transbordos
+Total de comprobaciones de la etapa 3: 38
+OK  index.html llega completo con un tipo de contenido compatible con el navegador
+OK  estilos.css llega completo con un tipo de contenido compatible con el navegador
+OK  app.js llega completo con un tipo de contenido compatible con el navegador
+OK  grafo.js llega completo con un tipo de contenido compatible con el navegador
+OK  la tipografía se recibe de esta máquina como un archivo WOFF2 completo
+OK  la API publica el inventario de CDMX
+OK  un nodo incluye el nombre y las coordenadas para dibujarlo
+OK  las conexiones exponen su dirección, tiempo con tráfico y estado de apertura
+OK  la búsqueda HTTP admite espacios, acentos y resultados vacíos
+OK  BFS y DFS entregan su orden de visita por ID
+OK  la API distingue inalcanzables desde BEL y aisladas en toda la red
+OK  la consulta predeterminada compara los algoritmos y resalta P01 por distancia
+OK  la comparación devuelve el nombre de los dos algoritmos y métricas del cálculo
+OK  A* por tiempo cambia el resaltado a T01, entre los mismos extremos
+OK  el automóvil selecciona A01 con tráfico y costo por tramo
+OK  el viaje más rápido a Balderas informa un cambio de línea
+OK  el viaje con menos cambios incluye la caminata y una sola línea
+OK  una conexión cerrada deja el destino sin ruta para ese perfil
+OK  un viaje al propio origen se distingue de un destino inalcanzable
+OK  GET /api/ruta?origen=BEL devuelve 400 con un mensaje JSON
+OK  GET /api/ruta?origen=BEL&destino=NO_EXISTE devuelve 400 con un mensaje JSON
+OK  GET /api/ruta?origen=BEL&destino=HID&criterio=TRANSBORDOS&perfil=AUTOMOVIL devuelve 400 con un mensaje JSON
+OK  GET /api/inexistente devuelve 404 con un mensaje JSON
+OK  POST /api/red devuelve 405 con un mensaje JSON
+OK  el segundo servidor publica y busca puntos del archivo de la red mínima
+OK  la red mínima muestra un tramo de ida y respeta la falta de regreso
+Total de comprobaciones de la etapa 4: 26
+OK  arranca en pausa y reutiliza la vista entre lecturas
+OK  los pesos iniciales coinciden con el archivo y los vértices son independientes
+OK  un cierre crea otra versión y conserva las redes anteriores
+OK  repetir el mismo cierre conserva la versión
+OK  los vehículos cambian en el primer paso, la caminata conserva su tiempo y el cierre persiste
+OK  la vista tomada antes del paso conserva su tiempo
+OK  la reapertura y el nuevo tiempo se publican juntos
+OK  el tiempo escrito se usa como nueva base al avanzar
+OK  una edición de caminata mantiene su tiempo al avanzar y su factor vale uno
+OK  las ediciones inválidas no cambian ni la versión ni el estado de apertura
+OK  restablecer recupera los cierres y tiempos originales y reinicia el paso
+OK  repetir el primer paso produce exactamente los mismos tiempos
+OK  el tiempo transcurrido en pausa no avanza la simulación
+OK  activar otra vez no retrasa el vencimiento del intervalo
+OK  a los diez segundos se aplica el mismo paso que con el botón manual
+OK  una lectura recupera en bloque todos los intervalos transcurridos
+OK  el resto del intervalo se conserva entre lecturas
+OK  pausar congela la red aunque el reloj siga avanzando
+OK  el botón manual también funciona en automático
+OK  el paso manual deja intacto el próximo intervalo automático
+OK  restablecer en automático deja el reloj pausado
+OK  la segunda red conserva sus IDs y su sentido
+OK  se admite tiempo cero y cierre en una red intercambiada
+OK  la congestión evita que un tiempo finito extremo se convierta en infinito
+Total de comprobaciones de tráfico: 24
+OK  las dos alternativas por tiempo tardan 16 y 22.5 minutos
+OK  por distancia las dos alternativas miden 2.7 y 3.4 km
+OK  una alternativa sin cambios queda antes que la más rápida con un cambio
+OK  paralelos públicos conservan ID propio, automóvil queda fuera
+OK  sin alternativa de automóvil retorna una lista vacía
+OK  origen igual a destino no ofrece ciclos
+OK  destino aislado no tiene alternativas
+OK  desplaza opciones caras, evita ciclos de peso cero y desempata por orden del archivo
+OK  si cambia la principal en un empate se excluye esa secuencia exacta
+OK  la caminata aparece como alternativa en la primera versión
+OK  tras cerrar el servicio ya no se incluye como alternativa
+OK  tras aumentar el tiempo del servicio la caminata pasa a ser principal
+Total de comprobaciones de alternativas: 12
+OK  un servidor nuevo presenta la simulación pausada en el paso cero con intervalos de diez segundos
+OK  Dijkstra y A* eligen T01 antes de editar la red
+OK  cerrar T01 publica una nueva versión y deja únicamente la caminata P01
+OK  sin T01 ni P01 desaparecen la ruta pública y sus alternativas
+OK  conectividad, red y ruta consultadas en pausa publican la misma versión
+OK  reabrir T01 vuelve a mejorar el viaje por P01
+OK  editar los minutos de T01 cambia la recomendación y los minutos de la alternativa
+OK  el mismo servidor permite iniciar y pausar el modo automático
+OK  un paso manual en pausa publica una sola actualización
+OK  restablecer recupera el tiempo inicial de T01 y mantiene la versión creciente
+OK  ZOC–BAL presenta dos itinerarios adicionales distintos en orden de minutos para ambos algoritmos
+OK  una clave duplicada y un tiempo inválido se rechazan sin cerrar el tramo ni cambiar la versión
+Total de comprobaciones web dinámicas: 12
+Código de salida: 0
+
+Interacción verificada en Microsoft Edge con un intervalo real de 10 segundos
+OK  Cerrar T01 desvía el viaje activo a P01, cerrar también P01 borra el itinerario y reabrir ambas recupera T01 sin pulsar Calcular.
+OK  Editar T01 a 18 y a 2.5 minutos provoca desvío y mejora sin cambiar kilómetros.
+OK  Entre ZOC y BAL se pueden seleccionar la recomendada (12.5 min) y dos alternativas distintas (16 y 22.5 min); cada una resalta su secuencia de IDs.
+OK  La segunda pestaña reabre T05 y la primera recalcula su ruta y sus alternativas con la misma versión de la red.
+OK  Un intervalo real de 10 s avanza automáticamente al paso 1, T01 pasa de 4 a 14 min, P01 conserva 12 y la pausa queda registrada.
+OK  Conectividad continúa disponible, la vista móvil no se desborda y restablecer devuelve el paso 0 en pausa.

@@ -1,0 +1,5 @@
+{
+    "java.project.sourcePaths": ["src", "pruebas"],
+    "java.project.referencedLibraries": ["lib/*.jar"],
+    "java.project.outputPath": "out/vscode"
+}

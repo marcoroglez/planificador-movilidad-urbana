@@ -1,0 +1,29 @@
+Red: CDMX mixta (red simulada) | archivo: cdmx.json | 6 ubicaciones, 12 conexiones dirigidas
+Java 25.0.4.1 | Windows 11 amd64 | calentamiento: 300 | muestras por algoritmo y caso: 201
+Tiempo de cálculo en microsegundos (µs); la duración del viaje se expresa en minutos.
+Paso | viaje | perfil | criterio | óptimo | algoritmo | expandidos | tramos evaluados | mediana (µs)
+0 | BEL→HID | PUBLICO | TIEMPO | 4.00 min | Dijkstra | 2 | 4 | 4.300
+0 | BEL→HID | PUBLICO | TIEMPO | 4.00 min | A* | 2 | 4 | 22.200
+0 | ZOC→BAL | PUBLICO | TIEMPO | 12.50 min | Dijkstra | 4 | 10 | 6.700
+0 | ZOC→BAL | PUBLICO | TIEMPO | 12.50 min | A* | 3 | 7 | 11.500
+0 | ZOC→REV | PUBLICO | DISTANCIA | 3.00 km | Dijkstra | 5 | 11 | 6.200
+0 | ZOC→REV | PUBLICO | DISTANCIA | 3.00 km | A* | 4 | 10 | 18.900
+0 | ZOC→HID | AUTOMOVIL | TIEMPO | 7.20 min | Dijkstra | 2 | 3 | 2.300
+0 | ZOC→HID | AUTOMOVIL | TIEMPO | 7.20 min | A* | 2 | 3 | 7.300
+0 | ZOC→HID | PIE | DISTANCIA | 2.00 km | Dijkstra | 3 | 7 | 3.300
+0 | ZOC→HID | PIE | DISTANCIA | 2.00 km | A* | 3 | 7 | 8.800
+0 | BEL→AIS | PUBLICO | TIEMPO | sin ruta | Dijkstra | 4 | 9 | 3.800
+0 | BEL→AIS | PUBLICO | TIEMPO | sin ruta | A* | 4 | 9 | 10.200
+1 | BEL→HID | PUBLICO | TIEMPO | 12.00 min | Dijkstra | 3 | 5 | 3.100
+1 | BEL→HID | PUBLICO | TIEMPO | 12.00 min | A* | 2 | 4 | 14.300
+1 | ZOC→BAL | PUBLICO | TIEMPO | 14.00 min | Dijkstra | 3 | 7 | 3.300
+1 | ZOC→BAL | PUBLICO | TIEMPO | 14.00 min | A* | 3 | 7 | 8.400
+1 | ZOC→REV | PUBLICO | DISTANCIA | 3.00 km | Dijkstra | 5 | 11 | 4.300
+1 | ZOC→REV | PUBLICO | DISTANCIA | 3.00 km | A* | 4 | 10 | 13.500
+1 | ZOC→HID | AUTOMOVIL | TIEMPO | 10.08 min | Dijkstra | 2 | 3 | 2.100
+1 | ZOC→HID | AUTOMOVIL | TIEMPO | 10.08 min | A* | 2 | 3 | 5.300
+1 | ZOC→HID | PIE | DISTANCIA | 2.00 km | Dijkstra | 3 | 7 | 3.000
+1 | ZOC→HID | PIE | DISTANCIA | 2.00 km | A* | 3 | 7 | 8.200
+1 | BEL→AIS | PUBLICO | TIEMPO | sin ruta | Dijkstra | 4 | 9 | 3.300
+1 | BEL→AIS | PUBLICO | TIEMPO | sin ruta | A* | 4 | 9 | 8.200
+Verificados: 12 casos en dos pasos. Coinciden en el óptimo o en la ausencia de ruta.

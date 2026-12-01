@@ -1,0 +1,127 @@
+Interfaz web local | Windows | 29 de noviembre de 2026
+PS> .\ejecutar.cmd -Pruebas
+
+OK  CDMX carga los 6 puntos y las 12 conexiones del archivo
+OK  el mismo cargador admite otra red sin mezclar sus datos
+OK  SUR tiene camino directo a NOR y NOR carece de salida de regreso
+OK  BEL a HID conserva tres conexiones independientes, una por modo
+OK  los grados de BEL cuentan por separado los tramos paralelos
+OK  una parada sin conexiones se conserva al cargar el archivo
+OK  el tráfico multiplica los minutos del automóvil y conserva los kilómetros
+OK  cada transporte conserva su línea; caminata y automóvil carecen de línea
+OK  una conexión cerrada sigue formando parte de la estructura del grafo
+OK  se rechazan identificadores de vértice duplicados
+OK  se rechazan identificadores de conexión duplicados
+OK  se rechaza un tramo cuyo destino B no existe
+OK  se rechaza una distancia negativa
+OK  se rechaza una distancia escrita como texto
+OK  se rechaza un tramo sin el campo costo
+OK  se rechaza tráfico vehicular en una caminata
+OK  un servicio de transporte debe tener línea
+OK  se rechaza un modo fuera de los tres acordados
+OK  se identifica un documento JSON truncado
+Total de comprobaciones aprobadas: 19
+OK  buscar por parte del nombre admite mayúsculas y acentos omitidos
+OK  un nombre ausente produce una lista vacía
+OK  BFS desde Bellas Artes visita a Hidalgo y Balderas antes de Revolución
+OK  DFS profundiza por Hidalgo hasta Revolución antes de visitar Balderas
+OK  desde Bellas Artes son inalcanzables Zócalo y la parada aislada
+OK  la parada aislada es la única sin entradas ni salidas abiertas
+OK  al cambiar el origen a Zócalo solo queda fuera la parada aislada
+OK  la salida cerrada de Revolución impide avanzar desde ahí
+OK  un recorrido desde un punto aislado incluye su origen
+OK  se rechaza consulta nula
+OK  se rechaza consulta formada por espacios
+OK  se rechaza origen desconocido en BFS
+OK  se rechaza origen desconocido en DFS
+OK  se rechaza origen desconocido al consultar accesibilidad
+OK  SUR alcanza todos los destinos de la red mínima
+OK  NOR tiene entrada, pero desde NOR es imposible regresar a SUR
+OK  ambos extremos de un tramo abierto cuentan como conectados
+OK  la unión de ID y nombres conserva el orden y evita coincidencias duplicadas
+OK  buscar por ID exacto admite minúsculas y espacios exteriores
+OK  un fragmento que solo coincide con parte de un ID queda fuera
+OK  DFS sigue la salida de Lago a Muelle antes de explorar Cima
+OK  un punto unido únicamente por un tramo cerrado queda aislado
+OK  un lazo abierto cuenta como conexión y se visita una sola vez
+OK  DFS también finaliza al encontrar el lazo
+Total de comprobaciones de la etapa 2: 24
+OK  DIJKSTRA transporte con caminata minimiza kilómetros
+OK  DIJKSTRA transporte con caminata minimiza minutos
+OK  DIJKSTRA automóvil usa los minutos con tráfico
+OK  DIJKSTRA a pie excluye vehículos
+OK  DIJKSTRA respeta el cierre A03
+OK  DIJKSTRA una parada aislada llega a sí misma
+OK  DIJKSTRA rechaza un origen inexistente
+OK  DIJKSTRA rechaza un destino inexistente
+OK  DIJKSTRA DISTANCIA encuentra el atajo lejano de peso tres
+OK  DIJKSTRA TIEMPO encuentra el atajo lejano de peso tres
+OK  DIJKSTRA agota la cola y descarta las propuestas obsoletas sin reexpandir
+OK  DIJKSTRA admite peso cero entre puntos distintos
+OK  ASTAR transporte con caminata minimiza kilómetros
+OK  ASTAR transporte con caminata minimiza minutos
+OK  ASTAR automóvil usa los minutos con tráfico
+OK  ASTAR a pie excluye vehículos
+OK  ASTAR respeta el cierre A03
+OK  ASTAR una parada aislada llega a sí misma
+OK  ASTAR rechaza un origen inexistente
+OK  ASTAR rechaza un destino inexistente
+OK  ASTAR DISTANCIA encuentra el atajo lejano de peso tres
+OK  ASTAR TIEMPO encuentra el atajo lejano de peso tres
+OK  ASTAR agota la cola y descarta las propuestas obsoletas sin reexpandir
+OK  ASTAR admite peso cero entre puntos distintos
+OK  PIE DISTANCIA coincide en los 36 pares y ambas rutas respetan sus tramos
+OK  PIE TIEMPO coincide en los 36 pares y ambas rutas respetan sus tramos
+OK  PUBLICO DISTANCIA coincide en los 36 pares y ambas rutas respetan sus tramos
+OK  PUBLICO TIEMPO coincide en los 36 pares y ambas rutas respetan sus tramos
+OK  AUTOMOVIL DISTANCIA coincide en los 36 pares y ambas rutas respetan sus tramos
+OK  AUTOMOVIL TIEMPO coincide en los 36 pares y ambas rutas respetan sus tramos
+Viajes contrastados en CDMX: 216 (432 ejecuciones individuales)
+OK  Zócalo a Balderas tarda 12.5 minutos cambiando de Centro a Alameda
+OK  la caminata antes de la primera subida permite cero cambios
+OK  Zócalo a Balderas minimiza cambios y desempata por los minutos reales
+OK  minimizar transbordos también puede devolver destino inalcanzable
+OK  caminar y retomar la misma línea conserva cero cambios
+OK  conservar la llegada por Azul a M evita un cambio posterior
+OK  caminar entre dos líneas distintas cuenta un cambio
+OK  un viaje a pie llega a su destino sin transbordos
+Total de comprobaciones de la etapa 3: 38
+OK  index.html llega completo con un tipo de contenido compatible con el navegador
+OK  estilos.css llega completo con un tipo de contenido compatible con el navegador
+OK  app.js llega completo con un tipo de contenido compatible con el navegador
+OK  grafo.js llega completo con un tipo de contenido compatible con el navegador
+OK  la tipografía se recibe de esta máquina como un archivo WOFF2 completo
+OK  la API publica el inventario de CDMX
+OK  un nodo incluye el nombre y las coordenadas para dibujarlo
+OK  las conexiones exponen su dirección, tiempo con tráfico y estado de apertura
+OK  la búsqueda HTTP admite espacios, acentos y resultados vacíos
+OK  BFS y DFS entregan su orden de visita por ID
+OK  la API distingue inalcanzables desde BEL y aisladas en toda la red
+OK  la consulta predeterminada compara los algoritmos y resalta P01 por distancia
+OK  la comparación devuelve el nombre de los dos algoritmos y métricas del cálculo
+OK  A* por tiempo cambia el resaltado a T01, entre los mismos extremos
+OK  el automóvil selecciona A01 con tráfico y costo por tramo
+OK  el viaje más rápido a Balderas informa un cambio de línea
+OK  el viaje con menos cambios incluye la caminata y una sola línea
+OK  una conexión cerrada deja el destino sin ruta para ese perfil
+OK  un viaje al propio origen se distingue de un destino inalcanzable
+OK  GET /api/ruta?origen=BEL devuelve 400 con un mensaje JSON
+OK  GET /api/ruta?origen=BEL&destino=NO_EXISTE devuelve 400 con un mensaje JSON
+OK  GET /api/ruta?origen=BEL&destino=HID&criterio=TRANSBORDOS&perfil=AUTOMOVIL devuelve 400 con un mensaje JSON
+OK  GET /api/inexistente devuelve 404 con un mensaje JSON
+OK  POST /api/red devuelve 405 con un mensaje JSON
+OK  el segundo servidor publica y busca puntos del archivo de la red mínima
+OK  la red mínima muestra un tramo de ida y respeta la falta de regreso
+Total de comprobaciones de la etapa 4: 26
+Código de salida: 0
+
+Verificación de interfaz en Microsoft Edge con acceso externo bloqueado
+OK  La CDMX inicial dibuja 6 puntos, 12 flechas y el cierre A03 discontinuo. Por distancia se resalta solo P01.
+OK  Al priorizar tiempo se resalta T01 y se muestran 4 min; el selector permite inspeccionar el itinerario de A*.
+OK  ZOC–BAL muestra T03 y T05 en 12.5 min; al minimizar transbordos cambia al itinerario P03 y T05 de 22.5 min y Dijkstra por línea.
+OK  El automóvil usa A01 con 4.5 min. REV–HID queda sin ruta y el grafo retira cualquier tramo resaltado.
+OK  Origen igual a destino da un viaje de cero tramos, con totales cero.
+OK  La búsqueda sin tilde localiza Zócalo. La ficha y el intercambio asignan extremos. Se puede seleccionar BEL con el teclado.
+OK  Conectividad muestra BFS y DFS, ZOC y AIS inalcanzables desde BEL y AIS aislada. Funcionan los controles de escala.
+OK  A 390 px de ancho la página conserva el itinerario sin desbordamiento horizontal.
+OK  Todos los recursos se sirvieron por 127.0.0.1; navegación completada sin peticiones externas ni errores JavaScript.

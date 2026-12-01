@@ -1,0 +1,64 @@
+Evidencia de ejecución en Windows | 29 de noviembre de 2026
+Etapa 1 del Planificador inteligente de rutas y movilidad urbana
+
+PS> .\ejecutar.ps1
+CDMX mixta (red simulada)
+Puntos: 6 | Conexiones dirigidas: 12
+
+Palacio de Bellas Artes (BEL) | entradas: 3 | salidas: 4
+  P01 -> Hidalgo | PIE | 0.90 km | 12.00 min | 0.00 MXN | abierta
+  T01 -> Hidalgo | TRANSPORTE Centro | 1.00 km | 4.00 min | 5.00 MXN | abierta
+  A01 -> Hidalgo | AUTOMOVIL | 1.10 km | 4.50 min | 3.00 MXN | abierta
+  T05 -> Balderas | TRANSPORTE Alameda | 1.50 km | 7.50 min | 5.00 MXN | abierta
+
+Hidalgo (HID) | entradas: 5 | salidas: 3
+  P02 -> Palacio de Bellas Artes | PIE | 0.90 km | 12.00 min | 0.00 MXN | abierta
+  T02 -> Monumento a la Revolución | TRANSPORTE Centro | 1.00 km | 5.00 min | 5.00 MXN | abierta
+  T04 -> Balderas | TRANSPORTE Alameda | 1.40 km | 7.00 min | 5.00 MXN | abierta
+
+Zócalo (ZOC) | entradas: 0 | salidas: 3
+  T03 -> Palacio de Bellas Artes | TRANSPORTE Centro | 1.20 km | 5.00 min | 5.00 MXN | abierta
+  P03 -> Palacio de Bellas Artes | PIE | 1.10 km | 15.00 min | 0.00 MXN | abierta
+  A02 -> Hidalgo | AUTOMOVIL | 1.90 km | 7.20 min | 6.00 MXN | abierta
+
+Monumento a la Revolución (REV) | entradas: 2 | salidas: 1
+  A03 -> Hidalgo | AUTOMOVIL | 1.15 km | 4.00 min | 3.00 MXN | cerrada
+
+Balderas (BAL) | entradas: 2 | salidas: 1
+  P04 -> Monumento a la Revolución | PIE | 1.50 km | 20.00 min | 0.00 MXN | abierta
+
+Parada de prueba aislada (AIS) | entradas: 0 | salidas: 0
+Código de salida: 0
+
+PS> .\ejecutar.ps1 -Red .\datos\red-minima.json
+Paseo del lago (red simulada)
+Puntos: 2 | Conexiones dirigidas: 1
+
+Entrada sur (SUR) | entradas: 0 | salidas: 1
+  P100 -> Mirador norte | PIE | 0.45 km | 6.00 min | 0.00 MXN | abierta
+
+Mirador norte (NOR) | entradas: 1 | salidas: 0
+Código de salida: 0
+
+PS> .\ejecutar.ps1 -Pruebas
+OK  CDMX carga los 6 puntos y las 12 conexiones del archivo
+OK  el mismo cargador admite otra red sin mezclar sus datos
+OK  SUR tiene camino directo a NOR y NOR carece de salida de regreso
+OK  BEL a HID conserva tres conexiones independientes, una por modo
+OK  los grados de BEL cuentan por separado los tramos paralelos
+OK  una parada sin conexiones se conserva al cargar el archivo
+OK  el tráfico multiplica los minutos del automóvil y conserva los kilómetros
+OK  cada transporte conserva su línea; caminata y automóvil carecen de línea
+OK  una conexión cerrada sigue formando parte de la estructura del grafo
+OK  se rechazan identificadores de vértice duplicados
+OK  se rechazan identificadores de conexión duplicados
+OK  se rechaza un tramo cuyo destino B no existe
+OK  se rechaza una distancia negativa
+OK  se rechaza una distancia escrita como texto
+OK  se rechaza un tramo sin el campo costo
+OK  se rechaza tráfico vehicular en una caminata
+OK  un servicio de transporte debe tener línea
+OK  se rechaza un modo fuera de los tres acordados
+OK  se identifica un documento JSON truncado
+Total de comprobaciones aprobadas: 19
+Código de salida: 0
