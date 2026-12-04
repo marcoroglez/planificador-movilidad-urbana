@@ -12,17 +12,17 @@ import java.util.Set;
 import movilidad.PlanificadorRutas.Criterio;
 import movilidad.PlanificadorRutas.Perfil;
 
-/** Busca hasta dos viajes simples distintos del seleccionado, sobre una sola versión de la red. */
+//Busca hasta dos viajes simples distintos del seleccionado, sobre una sola versión de la red.
 public final class RutasAlternativas {
     private final Grafo grafo;
 
-    /** O(1). El llamador proporciona el mismo grafo que usó para la ruta principal. */
+    //O(1). El llamador proporciona el mismo grafo que usó para la ruta principal.
     public RutasAlternativas(Grafo grafo) {
         if (grafo == null) throw new IllegalArgumentException("Se necesita un grafo.");
         this.grafo = grafo;
     }
 
-    /** Crear el peso o consultar sus campos cuesta O(1) con precisión y etiquetas acotadas. */
+    //Crear el peso o consultar sus campos cuesta O(1) con precisión y etiquetas acotadas
     private record Peso(int cambios, BigDecimal total, String ultimaLinea) implements Comparable<Peso> {
         /** O(1) con precisión acotada. Un empate conserva el orden de exploración. */
         public int compareTo(Peso otro) {
@@ -30,7 +30,7 @@ public final class RutasAlternativas {
             return porCambios != 0 ? porCambios : total.compareTo(otro.total);
         }
 
-        /** O(1) con nombres y precisión acotados. Una caminata conserva la línea anterior. */
+        //O(1) con nombres y precisión acotados. Una caminata conserva la línea anterior.
         Peso sumar(Lado lado, Criterio medida, boolean contarCambios) {
             String linea = ultimaLinea;
             int nuevosCambios = cambios;
@@ -42,9 +42,9 @@ public final class RutasAlternativas {
         }
     }
 
-    /** O(1) para crear o acceder a los campos. La pila recuerda por qué salida continuar. */
+    //O(1) para crear o acceder a los campos. La pila recuerda por qué salida continuar
     private record Marco(Vertice punto, Iterator<Lado> salidas, Peso peso) { }
-    /** O(1) para agrupar una copia de la secuencia ya construida y su peso. */
+    //O(1) para agrupar una copia de la secuencia ya construida y su peso. */
     private record Opcion(List<Lado> tramos, Peso peso) { }
 
     /**
@@ -107,12 +107,12 @@ public final class RutasAlternativas {
         return mejores.stream().map(Opcion::tramos).toList();
     }
 
-    /** O(d) para copiar las d salidas del punto. */
+    //O(d) para copiar las d salidas del punto
     private Marco marco(Vertice punto, Peso peso) {
         return new Marco(punto, grafo.salidas(punto.obtEtiqueta()).iterator(), peso);
     }
 
-    /** O(V + E) esperado en tiempo y espacio. Recorre al revés solo tramos permitidos. */
+    //O(V + E) esperado en tiempo y espacio. Recorre al revés solo tramos permitidos.
     private Set<Vertice> lleganAlDestino(Vertice meta, Perfil perfil) {
         Map<Vertice, List<Vertice>> entradas = new HashMap<>();
         for (Lado tramo : grafo.lados()) {
@@ -132,7 +132,7 @@ public final class RutasAlternativas {
         return llegan;
     }
 
-    /** O(K) con IDs acotados para comparar dos itinerarios de K tramos por sus IDs. */
+    //O(K) con IDs acotados para comparar dos itinerarios de K tramos por sus IDs
     private static boolean mismaSecuencia(List<Lado> a, List<Lado> b) {
         if (a.size() != b.size()) return false;
         for (int i = 0; i < a.size(); i++) {
@@ -141,7 +141,7 @@ public final class RutasAlternativas {
         return true;
     }
 
-    /** O(K) en tiempo y espacio para copiar K tramos. La lista mantiene dos opciones ordenadas. */
+    //(K) en tiempo y espacio para copiar K tramos. La lista mantiene dos opciones ordenadas.
     private static void guardar(List<Opcion> mejores, List<Lado> camino, Peso peso) {
         int posicion = 0;
         while (posicion < mejores.size() && peso.compareTo(mejores.get(posicion).peso()) >= 0) posicion++;

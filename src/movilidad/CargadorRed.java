@@ -9,19 +9,19 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Lee una red completa antes de ponerla a disposición del programa. */
+// Lee una red completa antes de ponerla a disposición del programa
 public final class CargadorRed {
     private static final ObjectMapper JSON = new ObjectMapper()
             .enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
             .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
 
-    /** O(1). Agrupa el nombre de la red y el grafo cargado. Constructor y accesores O(1). */
+    // O(1). Agrupa el nombre de la red y el grafo cargado
     public record Red(String nombre, Grafo grafo) { }
 
-    /** O(1). Todos los métodos de lectura son estáticos. */
+    // O(1). Todos los métodos de lectura son estáticos.
     private CargadorRed() { }
 
-    /** B bytes, V puntos, E conexiones: O(B + V + E) esperado en tiempo y espacio. */
+    // B bytes, V puntos, E conexiones: O(B + V + E) esperado en tiempo y espacio
     public static Red cargar(Path archivo) throws IOException {
         JsonNode raiz;
         try (InputStream entrada = Files.newInputStream(archivo)) {
@@ -54,7 +54,7 @@ public final class CargadorRed {
         return new Red(nombre, grafo);
     }
 
-    /** O(1) esperado para campos e identificadores de longitud acotada. */
+    // O(1)
     private static Lado leerLado(JsonNode tramo, Grafo grafo) {
         String id = texto(tramo, "id");
         Vertice origen = extremo(tramo, "origen", grafo);
@@ -79,7 +79,7 @@ public final class CargadorRed {
                 numero(tramo, "factorTrafico"), tramo.get("abierta").booleanValue());
     }
 
-    /** O(1) esperado con identificadores de longitud acotada. */
+   //O(1) 
     private static Vertice extremo(JsonNode tramo, String campo, Grafo grafo) {
         String id = texto(tramo, campo);
         Vertice punto = grafo.buscarVertice(id);
@@ -89,7 +89,7 @@ public final class CargadorRed {
         return punto;
     }
 
-    /** O(1) esperado. Devuelve el arreglo completo sin copiarlo. */
+    //O(1) . Devuelve el arreglo completo sin copiarlo. 
     private static JsonNode arreglo(JsonNode objeto, String campo) {
         JsonNode valor = objeto.path(campo);
         if (!valor.isArray()) {
@@ -98,7 +98,7 @@ public final class CargadorRed {
         return valor;
     }
 
-    /** O(L) en el peor caso por comprobar que el texto de longitud L tenga contenido. */
+    //O(L) en el peor caso por comprobar que el texto de longitud L tenga contenido.
     private static String texto(JsonNode objeto, String campo) {
         JsonNode valor = objeto.path(campo);
         if (!valor.isTextual() || valor.textValue().isBlank()) {
@@ -107,7 +107,7 @@ public final class CargadorRed {
         return valor.textValue();
     }
 
-    /** O(1) esperado para campos y números de tamaño acotado. */
+    // O(1) esperado para campos y números de tamaño acotado.
     private static double numero(JsonNode objeto, String campo) {
         JsonNode valor = objeto.path(campo);
         if (!valor.isNumber()) {

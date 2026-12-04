@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.concurrent.atomic.AtomicLong;
 
-/** Comprueba el tráfico mediante un reloj de prueba que se puede adelantar sin esperar. */
+// Comprueba el tráfico mediante un reloj de prueba que se puede adelantar sin esperar.
 public final class PruebasTrafico {
     private static final long SEGUNDO = 1_000_000_000L;
     private static int aprobadas;
@@ -12,7 +12,7 @@ public final class PruebasTrafico {
     /** O(1). Punto de entrada estático. */
     private PruebasTrafico() { }
 
-    /** O(B + V + E) esperado para el número fijo de escenarios. B incluye los bytes del JSON. */
+    //O(B + V + E) esperado para el número fijo de escenarios. B incluye los bytes del JSON.
     public static void main(String[] args) throws IOException {
         aprobadas = 0;
         CargadorRed.Red cdmx = CargadorRed.cargar(Path.of("datos", "cdmx.json"));
@@ -23,7 +23,7 @@ public final class PruebasTrafico {
         System.out.println("Total de comprobaciones de tráfico: " + aprobadas);
     }
 
-    /** O(V + E) esperado por copia de la red; contiene un número fijo de cambios. */
+    //O(V + E) esperado por copia de la red; contiene un número fijo de cambios.
     private static void edicionYPasos(CargadorRed.Red cdmx) {
         SimulacionTrafico s = new SimulacionTrafico(cdmx);
         SimulacionTrafico.Vista inicial = s.vista();
@@ -74,7 +74,7 @@ public final class PruebasTrafico {
                 "repetir el primer paso produce exactamente los mismos tiempos");
     }
 
-    /** O(V + E) esperado para un número fijo de operaciones, incluso al saltar 50 000 intervalos. */
+    //O(V + E) esperado para un número fijo de operaciones, incluso al saltar 50 000 intervalos. 
     private static void relojAutomatico(CargadorRed.Red red) {
         AtomicLong reloj = new AtomicLong();
         SimulacionTrafico s = new SimulacionTrafico(red, reloj::get);
@@ -105,7 +105,7 @@ public final class PruebasTrafico {
                 "restablecer en automático deja el reloj pausado");
     }
 
-    /** O(B + V + E) esperado para el JSON y su grafo. */
+    // O(B + V + E) esperado para el JSON y su grafo. 
     private static void otraRed() throws IOException {
         CargadorRed.Red red = CargadorRed.cargar(Path.of("datos", "red-minima.json"));
         SimulacionTrafico s = new SimulacionTrafico(red);
@@ -117,7 +117,7 @@ public final class PruebasTrafico {
                 "se admite tiempo cero y cierre en una red intercambiada");
     }
 
-    /** O(1) para la red fija con una arista de peso extremo. */
+    //O(1) para la red fija con una arista de peso extremo.
     private static void numerosGrandes() {
         Grafo g = new Grafo();
         Vertice a = new Vertice("A", "A", 0, 0);
@@ -129,12 +129,12 @@ public final class PruebasTrafico {
                 "la congestión evita que un tiempo finito extremo se convierta en infinito");
     }
 
-    /** O(1) esperado con los IDs cortos de prueba. */
+    //O(1) esperado con los IDs cortos de prueba.
     private static Lado lado(SimulacionTrafico.Vista vista, String id) {
         return vista.red().grafo().buscarLado(id);
     }
 
-    /** Costo de la modificación más O(1) para comprobar su error. */
+
     private static void rechazar(Runnable accion) {
         try {
             accion.run();
@@ -144,7 +144,7 @@ public final class PruebasTrafico {
         throw new AssertionError("Se aceptó una edición inválida.");
     }
 
-    /** O(1) por caso con mensajes acotados. */
+    //O(1)
     private static void comprobar(boolean condicion, String caso) {
         if (!condicion) throw new AssertionError(caso);
         aprobadas++;

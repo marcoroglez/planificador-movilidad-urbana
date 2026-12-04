@@ -9,22 +9,22 @@ import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
 
-/** Dijkstra para viajes a pie y en transporte público. Primero minimiza cambios de línea y después minutos. */
+//Dijkstra para viajes a pie y en transporte público. Primero minimiza cambios de línea y después minutos. 
 public final class RutasTransbordos {
-    /** O(1). Los totales y tramos corresponden al mismo viaje que el número de transbordos. */
+    // O(1). Los totales y tramos corresponden al mismo viaje que el número de transbordos. 
     public record Resultado(PlanificadorRutas.Resultado ruta, int transbordos) { }
 
-    /** O(1) con IDs de línea acotados. null indica que aún no se ha utilizado transporte. */
+    //O(1) con IDs de línea acotados. null indica que aún no se ha utilizado transport
     private record Estado(Vertice punto, String ultimaLinea) { }
 
-    /** O(1) para construirlo. Conserva el paso anterior y la conexión exacta usada para llegar. */
+    //O(1) para construirlo. Conserva el paso anterior y la conexión exacta usada para llegar
     private record Paso(Estado estado, int cambios, BigDecimal minutos, long orden, Paso anterior, Lado tramo) { }
 
     private static final Comparator<Paso> POR_COSTO = Comparator.comparingInt(Paso::cambios)
             .thenComparing(Paso::minutos);
     private final Grafo grafo;
 
-    /** O(1) en tiempo y espacio. */
+    //O(1) en tiempo y espacio.
     public RutasTransbordos(Grafo grafo) {
         if (grafo == null) {
             throw new IllegalArgumentException("Se necesita un grafo para planificar transbordos.");
@@ -79,7 +79,7 @@ public final class RutasTransbordos {
         return new Resultado(PlanificadorRutas.Resultado.sinRuta(expandidos, evaluadas), 0);
     }
 
-    /** O(1) para nombres de línea y precisión acotados. Caminar conserva la última línea abordada. */
+    //O(1) para nombres de línea y precisión acotados. Caminar conserva la última línea abordada
     private static Paso avanzar(Paso actual, Lado tramo, long orden) {
         String linea = actual.estado().ultimaLinea();
         int cambios = actual.cambios();
@@ -94,7 +94,7 @@ public final class RutasTransbordos {
         return new Paso(estado, cambios, minutos, orden, actual, tramo);
     }
 
-    /** O(P) en tiempo y espacio para los P tramos del itinerario elegido. */
+    //O(P) en tiempo y espacio para los P tramos del itinerario elegido
     private static List<Lado> reconstruir(Paso llegada) {
         List<Lado> tramos = new ArrayList<>();
         for (Paso paso = llegada; paso.anterior() != null; paso = paso.anterior()) {

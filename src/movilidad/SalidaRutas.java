@@ -6,12 +6,12 @@ import movilidad.PlanificadorRutas.Criterio;
 import movilidad.PlanificadorRutas.Perfil;
 import movilidad.PlanificadorRutas.Resultado;
 
-/** Traduce las opciones de la terminal e imprime los tramos y el trabajo de los algoritmos. */
+//Traduce las opciones de la terminal e imprime los tramos y el trabajo de los algoritmos
 final class SalidaRutas {
-    /** O(1). Se usa desde Main. */
+    //O(1) Se usa desde Main
     private SalidaRutas() { }
 
-    /** Una o dos búsquedas en el mismo grafo, más el tiempo de imprimir sus itinerarios. */
+    //Una o dos búsquedas en el mismo grafo, más el tiempo de imprimir sus itinerarios
     static void mostrar(Grafo grafo, String origen, String destino, String criterioElegido,
                         String algoritmoElegido, String perfilElegido) {
         String criterio = opcion(criterioElegido, "DISTANCIA");
@@ -56,12 +56,12 @@ final class SalidaRutas {
         }
     }
 
-    /** O(L) en tiempo y espacio sobre la longitud L de la opción. */
+    //O(L) en tiempo y espacio sobre la longitud L de la opción
     private static String opcion(String valor, String predeterminado) {
         return valor == null ? predeterminado : valor.strip().toUpperCase(Locale.ROOT);
     }
 
-    /** Costo de calcular la ruta más su impresión. Solo se cronometra calcular(). */
+    //Costo de calcular la ruta más su impresión. Solo se cronometra calcular()
     private static Resultado ejecutar(PlanificadorRutas motor, String origen, String destino,
                                      Criterio peso, Algoritmo algoritmo, Perfil perfil) {
         long inicio = System.nanoTime();
@@ -70,7 +70,7 @@ final class SalidaRutas {
         return resultado;
     }
 
-    /** O(K + C) en tiempo para K tramos y C caracteres de salida. */
+    //O(K + C) en tiempo para K tramos y C caracteres de salida.
     private static void imprimir(String titulo, Resultado resultado, long nanos) {
         System.out.println(titulo);
         if (resultado.encontrada()) {
@@ -93,7 +93,7 @@ final class SalidaRutas {
                 resultado.expandidos(), resultado.evaluadas(), nanos / 1_000_000.0);
     }
 
-    /** O(1). Compara únicamente el criterio optimizado, incluidos resultados sin ruta. */
+    //O(1). Compara únicamente el criterio optimizado, incluidos resultados sin ruta. */
     private static void comparar(Resultado primero, Resultado segundo, Criterio criterio) {
         if (!primero.encontrada() && !segundo.encontrada()) {
             System.out.println("Comparación: ambos coinciden en que no hay ruta.");

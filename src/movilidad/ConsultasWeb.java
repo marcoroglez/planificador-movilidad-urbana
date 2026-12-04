@@ -10,7 +10,7 @@ import movilidad.PlanificadorRutas.Criterio;
 import movilidad.PlanificadorRutas.Perfil;
 import movilidad.PlanificadorRutas.Resultado;
 
-/** Adapta los resultados del grafo al JSON que consume la página. */
+//Adapta los resultados del grafo al JSON que consume la página.
 final class ConsultasWeb {
     // Estos registros sólo transportan los valores. Sus constructores y accesores son O(1).
     private record Punto(String id, String nombre, double latitud, double longitud) { }
@@ -30,7 +30,7 @@ final class ConsultasWeb {
     private final RutasTransbordos transbordos;
     private final RutasAlternativas alternativas;
 
-    /** O(1). Toda una consulta, con sus alternativas y comparación, usa una sola versión. */
+    //O(1). Toda una consulta, con sus alternativas y comparación, usa una sola versión
     ConsultasWeb(SimulacionTrafico.Vista vista) {
         this.vista = vista;
         Grafo grafo = vista.red().grafo();
@@ -40,7 +40,7 @@ final class ConsultasWeb {
         alternativas = new RutasAlternativas(grafo);
     }
 
-    /** O(V + E) en tiempo y espacio, para los V puntos y E conexiones. */
+    //O(V + E) en tiempo y espacio, para los V puntos y E conexiones.
     Object red() {
         CargadorRed.Red red = vista.red();
         List<Punto> puntos = red.grafo().vertices().stream()
@@ -52,12 +52,12 @@ final class ConsultasWeb {
                 "version", vista.version(), "paso", vista.paso(), "automatico", vista.automatico());
     }
 
-    /** Costo de la búsqueda por texto, más O(M) para las M coincidencias. */
+    //Costo de la búsqueda por texto, más O(M) para las M coincidencias.
     Object buscar(String consulta) {
         return Map.of("ids", ids(explorador.buscar(consulta)), "version", vista.version());
     }
 
-    /** O(V + E) esperado en tiempo y espacio para BFS, DFS y el análisis global. */
+    //O(V + E) esperado en tiempo y espacio para BFS, DFS y el análisis global. 
     Object conectividad(String origen) {
         if (origen == null) return Map.of("aisladas", ids(explorador.aisladas()), "version", vista.version());
         List<Vertice> porNiveles = explorador.bfs(origen);
@@ -66,12 +66,12 @@ final class ConsultasWeb {
                 "aisladas", ids(explorador.aisladas()), "version", vista.version());
     }
 
-    /** O(M) en tiempo y espacio para los M vértices del resultado. */
+    //O(M) en tiempo y espacio para los M vértices del resultado.
     private static List<String> ids(List<Vertice> puntos) {
         return puntos.stream().map(Vertice::obtEtiqueta).toList();
     }
 
-    /** Una o dos búsquedas principales y una búsqueda de alternativas por itinerario principal distinto. */
+    //Una o dos búsquedas principales y una búsqueda de alternativas por itinerario principal distinto
     Object ruta(Map<String, String> parametros) {
         String origen = parametros.get("origen");
         String destino = parametros.get("destino");
@@ -121,19 +121,19 @@ final class ConsultasWeb {
         return new RespuestaRuta(vista.version(), resultados, coinciden);
     }
 
-    /** O(L) para una opción de texto de longitud L. */
+    //O(L) para una opción de texto de longitud L
     private static String opcion(Map<String, String> datos, String clave, String predeterminada) {
         return datos.getOrDefault(clave, predeterminada).strip().toUpperCase(Locale.ROOT);
     }
 
-    /** O(K) en tiempo y espacio para los totales y los IDs de K tramos de una alternativa. */
+    //O(K) en tiempo y espacio para los totales y los IDs de K tramos de una alternativa
     private static Alternativa alternativa(List<Lado> tramos, Perfil perfil) {
         Resultado r = Resultado.deTramos(tramos, 0, 0);
         return new Alternativa(tramos.stream().map(Lado::id).toList(), r.distanciaKm(), r.tiempoMin(),
                 r.costo(), perfil == Perfil.PUBLICO ? contarCambios(tramos) : null);
     }
 
-    /** O(K) en tiempo con nombres de línea acotados y O(1) en espacio. */
+    //O(K) en tiempo con nombres de línea acotados y O(1) en espacio
     private static int contarCambios(List<Lado> tramos) {
         int cambios = 0;
         String ultima = null;
@@ -146,7 +146,7 @@ final class ConsultasWeb {
         return cambios;
     }
 
-    /** O(K) en tiempo y espacio para copiar los identificadores de K tramos. */
+    //O(K) en tiempo y espacio para copiar los identificadores de K tramos. 
     private static Itinerario itinerario(Algoritmo algoritmo, Resultado r, Integer cambios, long nanos,
                                         List<Alternativa> alternativas) {
         return new Itinerario(algoritmo, r.encontrada(), r.tramos().stream().map(Lado::id).toList(),
@@ -155,7 +155,7 @@ final class ConsultasWeb {
                 r.encontrada() ? cambios : null, nanos / 1_000_000.0, alternativas);
     }
 
-    /** O(1). Un empate puede corresponder a secuencias distintas de conexiones. */
+    //O(1). Un empate puede corresponder a secuencias distintas de conexiones.
     private static boolean coinciden(Itinerario a, Itinerario b, Criterio criterio) {
         if (a.encontrada() != b.encontrada()) return false;
         if (!a.encontrada()) return true;

@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
 
-/** Caminos dirigidos de peso mínimo sobre las conexiones abiertas del perfil elegido. */
+//Caminos dirigidos de peso mínimo sobre las conexiones abiertas del perfil elegid
 public final class PlanificadorRutas {
     public enum Criterio {
         DISTANCIA, TIEMPO;
@@ -25,7 +25,7 @@ public final class PlanificadorRutas {
     public enum Perfil {
         PIE, PUBLICO, AUTOMOVIL;
 
-        /** O(1). El transporte público puede combinarse con caminatas. */
+        //O(1). El transporte público puede combinarse con caminatas
         public boolean admite(Modo modo) {
             return switch (this) {
                 case PIE -> modo == Modo.PIE;
@@ -35,13 +35,13 @@ public final class PlanificadorRutas {
         }
     }
 
-    /** Los contadores se refieren a la búsqueda, sin la preparación de la heurística. */
+    //Los contadores se refieren a la búsqueda, sin la preparación de la heurística
     public record Resultado(boolean encontrada, List<Lado> tramos, double distanciaKm,
                             double tiempoMin, double costo, int expandidos, int evaluadas) {
         /** O(K) para proteger los K tramos devueltos. Accesores O(1). */
         public Resultado { tramos = List.copyOf(tramos); }
 
-        /** O(K) con precisión acotada. Suma los pesos de cada conexión seleccionada. */
+        //O(K) con precisión acotada. Suma los pesos de cada conexión seleccionada
         static Resultado deTramos(List<Lado> tramos, int expandidos, int evaluadas) {
             BigDecimal km = BigDecimal.ZERO;
             BigDecimal minutos = BigDecimal.ZERO;
@@ -55,18 +55,18 @@ public final class PlanificadorRutas {
                     expandidos, evaluadas);
         }
 
-        /** O(1). Los contadores conservan el trabajo realizado antes de agotar la cola. */
+        //O(1). Los contadores conservan el trabajo realizado antes de agotar la cola
         static Resultado sinRuta(int expandidos, int evaluadas) {
             return new Resultado(false, List.of(), 0, 0, 0, expandidos, evaluadas);
         }
     }
 
-    /** Una propuesta de llegada. Crear o consultar sus campos cuesta O(1). */
+    //Una propuesta de llegada. Crear o consultar sus campos cuesta O(1)
     private record Entrada(Vertice punto, BigDecimal acumulado, BigDecimal prioridad, long orden) { }
 
     private final Grafo grafo;
 
-    /** O(1). El mismo planificador admite consultas con varios criterios y perfiles. */
+    //O(1). El mismo planificador admite consultas con varios criterios y perfiles
     public PlanificadorRutas(Grafo grafo) {
         if (grafo == null) throw new IllegalArgumentException("Se necesita un grafo.");
         this.grafo = grafo;
@@ -117,7 +117,7 @@ public final class PlanificadorRutas {
         return Resultado.sinRuta(expandidos, evaluadas);
     }
 
-    /** O(1) esperado con IDs de longitud acotada. */
+    //O(1) esperado con IDs de longitud acotada
     private Vertice punto(String id) {
         Vertice encontrado = grafo.buscarVertice(id);
         if (encontrado == null) throw new IllegalArgumentException("Ubicación desconocida: " + id);
@@ -160,7 +160,7 @@ public final class PlanificadorRutas {
         return h;
     }
 
-    /** O(1). Distancia de arco en km entre dos coordenadas, mediante Haversine. */
+    //O(1). Distancia de arco en km entre dos coordenadas, mediante Haversine.
     private static double kmDirectos(Vertice a, Vertice b) {
         double latA = Math.toRadians(a.latitud());
         double latB = Math.toRadians(b.latitud());
@@ -170,7 +170,7 @@ public final class PlanificadorRutas {
         return 2 * 6371.0 * Math.asin(Math.sqrt(Math.min(1, Math.max(0, valor))));
     }
 
-    /** O(K) en tiempo esperado y espacio para una ruta de K conexiones. */
+    //O(K) en tiempo esperado y espacio para una ruta de K conexiones.
     private static Resultado reconstruir(Vertice inicio, Vertice meta, Map<Vertice, Lado> anterior,
                                          int expandidos, int evaluadas) {
         List<Lado> tramos = new ArrayList<>();
@@ -183,7 +183,7 @@ public final class PlanificadorRutas {
         return Resultado.deTramos(tramos, expandidos, evaluadas);
     }
 
-    /** O(1) con precisión acotada. Evita presentar infinito como total del itinerario. */
+    //O(1) con precisión acotada. Evita presentar infinito como total del itinerario.
     private static double totalFinito(BigDecimal suma) {
         double resultado = suma.doubleValue();
         if (!Double.isFinite(resultado)) {

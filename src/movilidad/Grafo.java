@@ -53,19 +53,19 @@ public final class Grafo {
         destino.incGradoInt();
     }
 
-    /** O(1) esperado para IDs acotados, u O(L) con el texto. Un ID ausente devuelve null. */
+    //O(1) esperado para IDs acotados, u O(L) con el texto. Un ID ausente devuelve null
     public synchronized Vertice buscarVertice(String id) { return verticesPorId.get(id); }
 
-    /** O(1) esperado para IDs acotados, u O(L) con el texto. Un ID ausente devuelve null. */
+    //O(1) esperado para IDs acotados, u O(L) con el texto. Un ID ausente devuelve null
     public synchronized Lado buscarLado(String id) { return ladosPorId.get(id); }
 
-    /** O(V) en tiempo y espacio. Copia inmutable en orden de inserción. */
+    //O(V) en tiempo y espacio. Copia inmutable en orden de inserción
     public synchronized List<Vertice> vertices() { return List.copyOf(verticesPorId.values()); }
 
-    /** O(E) en tiempo y espacio. Copia inmutable en orden de inserción. */
+    //O(E) en tiempo y espacio. Copia inmutable en orden de inserción
     public synchronized List<Lado> lados() { return List.copyOf(ladosPorId.values()); }
 
-    /** O(L + d) esperado en tiempo y O(d) en espacio para copiar las d salidas en orden de inserción. */
+    //O(L + d) esperado en tiempo y O(d) en espacio para copiar las d salidas en orden de inserción
     public synchronized List<Lado> salidas(String id) {
         Vertice vertice = verticesPorId.get(id);
         if (vertice == null) {

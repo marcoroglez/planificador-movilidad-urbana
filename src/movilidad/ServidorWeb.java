@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-/** Sirve la aplicación y su API en la interfaz local de la máquina. */
+//Sirve la aplicación y su API en la interfaz local de la máquina.
 public final class ServidorWeb {
     private static final int LIMITE_CUERPO = 4096;
     private static final ObjectMapper JSON = new ObjectMapper()
@@ -28,10 +28,10 @@ public final class ServidorWeb {
             "/app.js", "text/javascript", "/grafo.js", "text/javascript", "/dinamica.js", "text/javascript",
             "/fuente.woff2", "font/woff2");
 
-    /** O(1). El lanzador y las pruebas usan los métodos estáticos. */
+    //O(1). El lanzador y las pruebas usan los métodos estáticos. 
     private ServidorWeb() { }
 
-    /** Tiempo esperado O(B + V + E) para cargar B bytes de red antes de escuchar. */
+    //Tiempo esperado O(B + V + E) para cargar B bytes de red antes de escuchar.
     public static void main(String[] args) {
         try {
             if (args.length > 2) {
@@ -48,7 +48,7 @@ public final class ServidorWeb {
         }
     }
 
-    /** Costo de inicializar la simulación. Puerto cero asigna un puerto libre. */
+    //Costo de inicializar la simulación. Puerto cero asigna un puerto libre.
     public static HttpServer iniciar(CargadorRed.Red red, int puerto, Path carpetaWeb) throws IOException {
         if (puerto < 0 || puerto > 65535) {
             throw new IllegalArgumentException("El puerto debe estar entre 0 y 65535.");
@@ -63,7 +63,7 @@ public final class ServidorWeb {
         return servidor;
     }
 
-    /** Costo de la consulta o del archivo solicitado, más O(B) para enviar B bytes. */
+    //Costo de la consulta o del archivo solicitado, más O(B) para enviar B bytes.
     private static void atender(HttpExchange intercambio, Path carpetaWeb, SimulacionTrafico simulacion) throws IOException {
         try (intercambio) {
             String ruta = intercambio.getRequestURI().getPath();
@@ -132,7 +132,7 @@ public final class ServidorWeb {
         }
     }
 
-    /** O(1) para las cabeceras locales. Un cliente de consola puede omitir Origin. */
+    //O(1) para las cabeceras locales. Un cliente de consola puede omitir Origin
     private static boolean esLocal(HttpExchange intercambio) {
         String host = intercambio.getRequestHeaders().getFirst("Host");
         int puerto = intercambio.getLocalAddress().getPort();
@@ -142,13 +142,13 @@ public final class ServidorWeb {
         return permitido && (origen == null || ("http://" + host).equalsIgnoreCase(origen));
     }
 
-    /** O(1). Se puede consultar el estado del reloj sin enviar todo el grafo. */
+    //O(1). Se puede consultar el estado del reloj sin enviar todo el grafo.
     private static Object estado(SimulacionTrafico.Vista vista) {
         return Map.of("version", vista.version(), "paso", vista.paso(), "automatico", vista.automatico(),
                 "intervaloSegundos", SimulacionTrafico.INTERVALO_SEGUNDOS);
     }
 
-    /** O(B) para validar B bytes más el costo de la operación solicitada. */
+    //O(B) para validar B bytes más el costo de la operación solicitada. 
     private static SimulacionTrafico.Vista modificar(SimulacionTrafico simulacion, String ruta, JsonNode datos) {
         if (ruta.equals("/api/simulacion")) {
             if (datos.size() != 1 || !datos.path("accion").isTextual()) {
@@ -186,7 +186,7 @@ public final class ServidorWeb {
         return simulacion.modificar(datos.get("id").textValue(), abierta, tiempo);
     }
 
-    /** O(Q) esperado, tiempo y espacio para Q caracteres de parámetros. */
+    //O(Q) esperado, tiempo y espacio para Q caracteres de parámetros. 
     private static Map<String, String> parametros(String query) {
         Map<String, String> valores = new HashMap<>();
         if (query == null || query.isEmpty()) return valores;
@@ -202,7 +202,7 @@ public final class ServidorWeb {
         return valores;
     }
 
-    /** O(B) en tiempo y espacio para producir los B bytes del JSON. */
+    //O(B) en tiempo y espacio para producir los B bytes del JSON. 
     private static void enviarJson(HttpExchange intercambio, int estado, Object contenido) throws IOException {
         enviar(intercambio, estado, "application/json", JSON.writeValueAsBytes(contenido));
     }

@@ -86,7 +86,7 @@ public final class Main {
         }
     }
 
-    /** O(L) en el peor caso para validar un argumento de longitud L. */
+    //O(L) en el peor caso para validar un argumento de longitud L
     private static String valor(String[] args, int indice, String opcion) {
         if (indice >= args.length || args[indice].isBlank() || args[indice].startsWith("--")) {
             throw new IllegalArgumentException("Falta el valor de " + opcion);
@@ -94,7 +94,7 @@ public final class Main {
         return args[indice];
     }
 
-    /** Tiempo y espacio O(C), donde C es el número de caracteres que se muestran. */
+    //Tiempo y espacio O(C), donde C es el número de caracteres que se muestran
     private static void imprimirPuntos(String titulo, List<Vertice> puntos) {
         StringJoiner nombres = new StringJoiner(", ");
         nombres.setEmptyValue("ninguna");
@@ -104,7 +104,7 @@ public final class Main {
         System.out.printf("%s: %s%n", titulo, nombres);
     }
 
-    /** O(V + E) esperado para IDs acotados, más la escritura de la salida. */
+    //O(V + E) esperado para IDs acotados, más la escritura de la salida.
     private static void imprimirRed(Grafo grafo) {
         for (Vertice punto : grafo.vertices()) {
             System.out.printf("%n%s (%s) | entradas: %d | salidas: %d%n",
